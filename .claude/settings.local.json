@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python.exe \"/c/Users/suve5/AppData/Local/Temp/claude/c--Users-suve5-PycharmProjects-Bangla-NLP/3fb529b5-3afe-4a21-a3ec-716d8db8f9c8/scratchpad/build_notebook.py\")",
+      "Bash(.venv/Scripts/python.exe -c ' *)",
+      "PowerShell(Get-CimInstance Win32_Process -Filter \"Name='python.exe'\")",
+      "Bash(rm -v \"/c/Users/suve5/AppData/Roaming/jupyter/runtime/\"kernel-*.json)",
+      "Read(//c/Users/suve5/AppData/Roaming/jupyter/runtime//**)",
+      "PowerShell(Get-Process | Where-Object { $_.ProcessName -match \"setup|vs_installer|vs_bootstrapper|VSIXInstaller\" } | Select-Object ProcessName, Id, StartTime)"
+    ]
+  }
+}

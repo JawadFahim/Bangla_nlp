@@ -1,0 +1,58 @@
+{
+  "patience_evals": 3,
+  "eval_every_updates": 50,
+  "max_updates": 2000,
+  "early_stop_metric": "held-out valid greedy WER",
+  "batch_size": 8,
+  "budgets_minutes": [
+    15,
+    30,
+    60,
+    120
+  ],
+  "m4_budgets_minutes": [
+    60,
+    120
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "grad_clip": 1.0,
+  "lr": {
+    "M1": 0.01,
+    "M2": 0.001,
+    "M3": 0.001,
+    "M4": 1e-05
+  },
+  "adapter_layers": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "bottleneck": 64,
+  "d_emb": 32,
+  "beam_width": 100,
+  "lm_alpha": 0.5,
+  "lm_beta": 1.5,
+  "kmeans_k": 8,
+  "al_round_minutes": [
+    15,
+    15,
+    30,
+    60
+  ],
+  "al_method": "M3",
+  "pretrain_eval_every_updates": 200,
+  "pretrain_max_updates": 4000,
+  "pretrain_valid_clips": 400,
+  "pretrain_lr": 0.001,
+  "pretrain_batch_size": 4,
+  "pretrain_temperature": 0.5
+}

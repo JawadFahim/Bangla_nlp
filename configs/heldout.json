@@ -1,0 +1,20 @@
+{
+  "heldout_regions": [
+    "Chittagong",
+    "Rangpur"
+  ],
+  "base10_regions": [
+    "Barishal",
+    "Comilla",
+    "Habiganj",
+    "Kishoreganj",
+    "Narail",
+    "Narsingdi",
+    "Noakhali",
+    "Sandwip",
+    "Sylhet",
+    "Tangail"
+  ],
+  "seed": 42,
+  "note": "views: see scripts/make_heldout_split.py; held-out test is for final reporting only"
+}
