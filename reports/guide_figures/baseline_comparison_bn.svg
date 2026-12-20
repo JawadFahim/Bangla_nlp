@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+<rect width="100%" height="100%" fill="white"/>
+<style>text { font-family: "Nirmala UI", "Kalpurush", sans-serif; fill: #202a33; }.title { font-size: 27px; font-weight: 600; } .label { font-size: 21px; }.number { font-size: 19px; font-family: Arial, sans-serif; } .legend { font-size: 18px; }</style>
+<text x="460" y="40" text-anchor="middle" class="title">১২ অঞ্চলের পরীক্ষায় শব্দ ও অক্ষরভিত্তিক ভুল</text>
+<line x1="95" y1="350" x2="870" y2="350" stroke="#667" stroke-width="2"/>
+<text x="70" y="355" text-anchor="end" class="number">0</text>
+<text x="70" y="82" text-anchor="end" class="number">1.0</text>
+<line x1="95" y1="75" x2="870" y2="75" stroke="#e8ebed"/>
+<rect x="200" y="55" width="19" height="19" fill="#284b63"/>
+<text x="228" y="72" class="legend">শব্দভিত্তিক WER</text>
+<rect x="237.0" y="146.2" width="106" height="203.8" fill="#284b63"/>
+<text x="290.0" y="137.2" text-anchor="middle" class="number">0.741</text>
+<rect x="597.0" y="167.3" width="106" height="182.7" fill="#284b63"/>
+<text x="650.0" y="158.3" text-anchor="middle" class="number">0.664</text>
+<rect x="550" y="55" width="19" height="19" fill="#d68c45"/>
+<text x="578" y="72" class="legend">অক্ষরভিত্তিক CER</text>
+<rect x="343.0" y="238.3" width="106" height="111.7" fill="#d68c45"/>
+<text x="396.0" y="229.3" text-anchor="middle" class="number">0.406</text>
+<rect x="703.0" y="249.3" width="106" height="100.7" fill="#d68c45"/>
+<text x="756.0" y="240.3" text-anchor="middle" class="number">0.366</text>
+<text x="343.0" y="390" text-anchor="middle" class="label">প্রকাশিত BRDialect</text>
+<text x="703.0" y="390" text-anchor="middle" class="label">আমার ১২-অঞ্চলের মডেল</text>
+<text x="460" y="425" text-anchor="middle" class="label">ভুলের হার — কম হলে ভালো</text>
+</svg>

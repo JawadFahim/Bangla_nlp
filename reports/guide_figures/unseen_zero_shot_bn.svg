@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+<rect width="100%" height="100%" fill="white"/>
+<style>text { font-family: "Nirmala UI", "Kalpurush", sans-serif; fill: #202a33; }.title { font-size: 27px; font-weight: 600; } .label { font-size: 21px; }.number { font-size: 19px; font-family: Arial, sans-serif; } .legend { font-size: 18px; }</style>
+<text x="460" y="40" text-anchor="middle" class="title">মানিয়ে নেওয়ার আগে দুই অঞ্চলে ভুলের হার</text>
+<line x1="95" y1="350" x2="870" y2="350" stroke="#667" stroke-width="2"/>
+<text x="70" y="355" text-anchor="end" class="number">0</text>
+<text x="70" y="82" text-anchor="end" class="number">1.0</text>
+<line x1="95" y1="75" x2="870" y2="75" stroke="#e8ebed"/>
+<rect x="200" y="55" width="19" height="19" fill="#b65f4a"/>
+<text x="228" y="72" class="legend">১০-অঞ্চলের মডেল (M0)</text>
+<rect x="237.0" y="112.7" width="106" height="237.3" fill="#b65f4a"/>
+<text x="290.0" y="103.7" text-anchor="middle" class="number">0.863</text>
+<rect x="597.0" y="140.4" width="106" height="209.6" fill="#b65f4a"/>
+<text x="650.0" y="131.4" text-anchor="middle" class="number">0.762</text>
+<rect x="550" y="55" width="19" height="19" fill="#397a73"/>
+<text x="578" y="72" class="legend">১২-অঞ্চলের মডেল</text>
+<rect x="343.0" y="131.1" width="106" height="218.9" fill="#397a73"/>
+<text x="396.0" y="122.1" text-anchor="middle" class="number">0.796</text>
+<rect x="703.0" y="156.6" width="106" height="193.4" fill="#397a73"/>
+<text x="756.0" y="147.6" text-anchor="middle" class="number">0.703</text>
+<text x="343.0" y="390" text-anchor="middle" class="label">চট্টগ্রাম</text>
+<text x="703.0" y="390" text-anchor="middle" class="label">রংপুর</text>
+<text x="460" y="425" text-anchor="middle" class="label">ভুলের হার — কম হলে ভালো</text>
+</svg>
