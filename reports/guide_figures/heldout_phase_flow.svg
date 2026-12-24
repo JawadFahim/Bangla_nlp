@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2117" viewBox="0 0 1600 2117" role="img" aria-labelledby="title desc">
+<title id="title">Held-out dialect adaptation workflow</title>
+<desc id="desc">Six-stage flow from the base-10/held-out split through the zero-shot floor, the feature cache, a fork into interrupted adapter pretraining and unblocked selection-score computation, the budget sweep and active-learning loop that both depend on that pretraining step, and final validation, testing and reporting.</desc>
+<defs>
+<filter id="shadow" x="-10%" y="-20%" width="125%" height="145%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#37536A" flood-opacity=".12"/></filter>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#718DA2"/></marker>
+<marker id="arrowBlocked" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#B6742F"/></marker>
+</defs>
+<style>
+text{font-family:Segoe UI,Arial,sans-serif;fill:#183047}
+.title{font-size:46px;font-weight:750;letter-spacing:-1px}
+.subtitle{font-size:24px;fill:#506779}
+.legend{font-size:20px;fill:#344E61}
+.section{font-size:26px;font-weight:700;fill:#315B84}
+.cardTitle{font-size:26px;font-weight:730}
+.body{font-size:21px;fill:#344E61}
+.status{font-size:16px;font-weight:750;letter-spacing:.8px}
+.tag{font-size:17px;font-weight:700}
+.foot{font-size:20px;fill:#506779}
+</style>
+<rect width="1600" height="2117" fill="#F8FBFD"/>
+<rect x="0" y="0" width="1600" height="15" fill="#087F75"/>
+<text x="64" y="80" class="title">How the held-out dialect study works</text>
+<text x="64" y="122" class="subtitle">RegSpeech12 → a ten-dialect base → controlled adaptation of Chittagong and Rangpur</text>
+<circle cx="64" cy="159" r="9" fill="#087F75"/>
+<text x="84" y="165" class="legend">Done / measured</text>
+<circle cx="420" cy="159" r="9" fill="#A85D0B"/>
+<text x="440" y="165" class="legend">Interrupted — blocks what follows</text>
+<circle cx="900" cy="159" r="9" fill="#6653A8"/>
+<text x="920" y="165" class="legend">Code ready, or still to build</text>
+<circle cx="79" cy="201" r="17" fill="#315B84"/>
+<text x="79" y="208" text-anchor="middle" style="font-size:19px;fill:white;font-weight:700">1</text>
+<text x="112" y="210" class="section">Define the two splits</text>
+<rect x="64" y="240" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="64" y="240" width="9" height="210" rx="4" fill="#087F75"/>
+<rect x="91" y="262" width="172" height="28" rx="14" fill="#E8F7F3"/>
+<text x="107" y="282" class="status" fill="#087F75">SPLIT VERIFIED</text>
+<text x="92" y="326" class="cardTitle">BASE-10 · ten training dialects</text>
+<text x="93" y="366" class="body">14,606 train · 1,826 valid · 1,826 test clips</text>
+<text x="93" y="396" class="body">Builds the backbone, character vocab, 5-gram LM</text>
+<text x="93" y="426" class="body">No Chittagong/Rangpur text enters this split</text>
+<rect x="816" y="240" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="816" y="240" width="9" height="210" rx="4" fill="#087F75"/>
+<rect x="843" y="262" width="172" height="28" rx="14" fill="#E8F7F3"/>
+<text x="859" y="282" class="status" fill="#087F75">SPLIT VERIFIED</text>
+<text x="844" y="326" class="cardTitle">HELD OUT · Chittagong &amp; Rangpur</text>
+<text x="845" y="366" class="body">Pool 2,443 clips (11.4 h) · valid 306 · test 306</text>
+<text x="845" y="396" class="body">Pool transcripts stay hidden until a clip is picked</text>
+<text x="845" y="426" class="body">Valid picks settings; test is for final scores only</text>
+<circle cx="79" cy="481" r="17" fill="#315B84"/>
+<text x="79" y="488" text-anchor="middle" style="font-size:19px;fill:white;font-weight:700">2</text>
+<text x="112" y="490" class="section">Backbone, then the zero-shot floor</text>
+<path d="M800 506 L800 546" fill="none" stroke="#718DA2" stroke-width="3.5" marker-end="url(#arrow)"/>
+<rect x="64" y="546" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="64" y="546" width="9" height="210" rx="4" fill="#087F75"/>
+<rect x="91" y="568" width="72" height="28" rx="14" fill="#E8F7F3"/>
+<text x="107" y="588" class="status" fill="#087F75">DONE</text>
+<text x="92" y="632" class="cardTitle">BACKBONE + DECODER</text>
+<text x="93" y="672" class="body">IndicWav2Vec CTC, 15 epochs on base-10 audio</text>
+<text x="93" y="702" class="body">5-gram KenLM from base-10 text only (0/8,248 leaked)</text>
+<text x="93" y="732" class="body">Frozen afterward for every adapter method</text>
+<rect x="816" y="546" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="816" y="546" width="9" height="210" rx="4" fill="#087F75"/>
+<rect x="843" y="568" width="112" height="28" rx="14" fill="#E8F7F3"/>
+<text x="859" y="588" class="status" fill="#087F75">MEASURED</text>
+<text x="844" y="632" class="cardTitle">M0 · ZERO-SHOT ON HELD-OUT TEST</text>
+<text x="845" y="672" class="body">306 clips, 0 labelled minutes: WER 0.8215, CER 0.4844</text>
+<text x="845" y="702" class="body">Chittagong 0.8629 · Rangpur 0.7621</text>
+<text x="845" y="732" class="body">The floor every later budget must beat</text>
+<path d="M784 651 L816 651" fill="none" stroke="#718DA2" stroke-width="3.5" marker-end="url(#arrow)"/>
+<circle cx="79" cy="787" r="17" fill="#315B84"/>
+<text x="79" y="794" text-anchor="middle" style="font-size:19px;fill:white;font-weight:700">3</text>
+<text x="112" y="796" class="section">Cache features for everything downstream</text>
+<path d="M800 812 L800 852" fill="none" stroke="#718DA2" stroke-width="3.5" marker-end="url(#arrow)"/>
+<rect x="64" y="852" width="1472" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="64" y="852" width="9" height="210" rx="4" fill="#087F75"/>
+<rect x="91" y="874" width="72" height="28" rx="14" fill="#E8F7F3"/>
+<text x="107" y="894" class="status" fill="#087F75">DONE</text>
+<text x="92" y="938" class="cardTitle">CACHE FEATURES FOR THE HELD-OUT POOL</text>
+<text x="93" y="978" class="body">Frozen base-10 run over 3,055 clips → 5.21 GB on disk</text>
+<text x="93" y="1008" class="body">Saves layer-16 input, CTC logits, pooled vectors</text>
+<text x="93" y="1038" class="body">Shortcut re-verified against the full model on 6 clips</text>
+<circle cx="79" cy="1093" r="17" fill="#315B84"/>
+<text x="79" y="1100" text-anchor="middle" style="font-size:19px;fill:white;font-weight:700">4</text>
+<text x="112" y="1102" class="section">The cache forks in two</text>
+<path d="M800 1118 L520 1158" fill="none" stroke="#718DA2" stroke-width="3.5" marker-end="url(#arrow)"/>
+<path d="M800 1118 L1080 1158" fill="none" stroke="#718DA2" stroke-width="3.5" marker-end="url(#arrow)"/>
+<rect x="64" y="1158" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="64" y="1158" width="9" height="210" rx="4" fill="#A85D0B"/>
+<rect x="91" y="1180" width="142" height="28" rx="14" fill="#FFF4E5"/>
+<text x="107" y="1200" class="status" fill="#A85D0B">INTERRUPTED</text>
+<text x="92" y="1244" class="cardTitle">PRETRAIN SHARED SD-FiLM ADAPTERS</text>
+<text x="93" y="1284" class="body">Needed before M1 or M3 can learn anything useful</text>
+<text x="93" y="1314" class="body">Stopped at update 400 of a 4,000-update cap</text>
+<text x="93" y="1344" class="body">No adapters.pt saved — blocks the two boxes below</text>
+<rect x="816" y="1158" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="816" y="1158" width="9" height="210" rx="4" fill="#6653A8"/>
+<rect x="843" y="1180" width="132" height="28" rx="14" fill="#F2EDFC"/>
+<text x="859" y="1200" class="status" fill="#6653A8">CODE READY</text>
+<text x="844" y="1244" class="cardTitle">COMPUTE CLIP-SELECTION SCORES</text>
+<text x="845" y="1284" class="body">Entropy (S1) · diversity (S2) · hybrid (S3/S4)</text>
+<text x="845" y="1314" class="body">Only needs the cache, not the pretrained adapters</text>
+<text x="845" y="1344" class="body">Ready to run now, independent of the left branch</text>
+<circle cx="79" cy="1399" r="17" fill="#315B84"/>
+<text x="79" y="1406" text-anchor="middle" style="font-size:19px;fill:white;font-weight:700">5</text>
+<text x="112" y="1408" class="section">Both still blocked</text>
+<path d="M520 1424 L520 1464" fill="none" stroke="#B6742F" stroke-width="3.5" stroke-dasharray="11 8" marker-end="url(#arrowBlocked)"/>
+<path d="M520 1424 L1020 1464" fill="none" stroke="#B6742F" stroke-width="3.5" stroke-dasharray="11 8" marker-end="url(#arrowBlocked)"/>
+<path d="M1080 1424 L1140 1464" fill="none" stroke="#718DA2" stroke-width="3.5" marker-end="url(#arrow)"/>
+<text x="800" y="1418" class="tag" text-anchor="middle" fill="#A85D0B">blocked by stage 4&#x27;s left box</text>
+<rect x="64" y="1464" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="64" y="1464" width="9" height="210" rx="4" fill="#A85D0B"/>
+<rect x="91" y="1486" width="102" height="28" rx="14" fill="#FFF4E5"/>
+<text x="107" y="1506" class="status" fill="#A85D0B">BLOCKED</text>
+<text x="92" y="1550" class="cardTitle">SWEEP METHODS ACROSS BUDGETS</text>
+<text x="93" y="1590" class="body">M0 none · M1 embedding · M2 plain adapter</text>
+<text x="93" y="1620" class="body">M3 SD-FiLM · M4 top layers (60 &amp; 120 min only)</text>
+<text x="93" y="1650" class="body">0/15/30/60/120 min, 3 seeds, cap 2,000 updates</text>
+<rect x="816" y="1464" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="816" y="1464" width="9" height="210" rx="4" fill="#A85D0B"/>
+<rect x="843" y="1486" width="102" height="28" rx="14" fill="#FFF4E5"/>
+<text x="859" y="1506" class="status" fill="#A85D0B">BLOCKED</text>
+<text x="844" y="1550" class="cardTitle">ACTIVE-LEARNING LOOP (SIMULATED LABELLING)</text>
+<text x="845" y="1590" class="body">S0 random vs. S1–S4 from stage 4&#x27;s right-hand scores</text>
+<text x="845" y="1620" class="body">Reveals 15→30→60→120 min, re-scores the pool</text>
+<text x="845" y="1650" class="body">Retrains M3 each round — same blocked dependency</text>
+<circle cx="79" cy="1705" r="17" fill="#315B84"/>
+<text x="79" y="1712" text-anchor="middle" style="font-size:19px;fill:white;font-weight:700">6</text>
+<text x="112" y="1714" class="section">Validate, test, report</text>
+<path d="M520 1730 L520 1770" fill="none" stroke="#718DA2" stroke-width="3.5" marker-end="url(#arrow)"/>
+<path d="M1080 1730 L1080 1770" fill="none" stroke="#718DA2" stroke-width="3.5" marker-end="url(#arrow)"/>
+<rect x="64" y="1770" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="64" y="1770" width="9" height="210" rx="4" fill="#A85D0B"/>
+<rect x="91" y="1792" width="102" height="28" rx="14" fill="#FFF4E5"/>
+<text x="107" y="1812" class="status" fill="#A85D0B">BLOCKED</text>
+<text x="92" y="1856" class="cardTitle">VALIDATE, THEN FINAL TEST</text>
+<text x="93" y="1896" class="body">Held-out valid only: early-stop on greedy WER</text>
+<text x="93" y="1926" class="body">Held-out test touched once settings are fixed</text>
+<text x="93" y="1956" class="body">Every method compared to M0 with paired bootstrap CIs</text>
+<rect x="816" y="1770" width="720" height="210" rx="20" fill="white" filter="url(#shadow)"/>
+<rect x="816" y="1770" width="9" height="210" rx="4" fill="#6653A8"/>
+<rect x="843" y="1792" width="102" height="28" rx="14" fill="#F2EDFC"/>
+<text x="859" y="1812" class="status" fill="#6653A8">PARTIAL</text>
+<text x="844" y="1856" class="cardTitle">REPORT + WHAT&#x27;S STILL MISSING</text>
+<text x="845" y="1896" class="body">Inference notebook already works: stitched WER 0.779</text>
+<text x="845" y="1926" class="body">WER-vs-minutes plot and savings table: not drawn yet</text>
+<text x="845" y="1956" class="body">C1/M/U/X controls, B1/B2 baselines: not built yet</text>
+<path d="M784 1875 L816 1875" fill="none" stroke="#718DA2" stroke-width="3.5" marker-end="url(#arrow)"/>
+<rect x="64" y="2020" width="1472" height="57" rx="14" fill="#EAF2FA"/>
+<text x="88" y="2057" class="foot">Reading rule: the amber dashed arrows are the only blocked edges, both traced back to stage 4&#x27;s interrupted box; everything else is a normal, satisfied step.</text>
+</svg>
